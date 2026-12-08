@@ -61,6 +61,8 @@ main{display:grid;gap:12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 button:disabled{opacity:.4;cursor:default}
 [hidden]{display:none!important}
+main.intro .tools,main.intro .rollrow,main.intro #fb,main.intro .actions,main.intro #taskBox{display:none}
+.theory ul{margin:6px 0;padding-left:20px;max-width:78ch}.theory li{margin:4px 0}
 .mode{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--note);color:#fff;margin-left:8px;vertical-align:middle}
 .tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px}
 .tools label{display:flex;gap:6px;align-items:center;color:var(--muted)}
@@ -88,8 +90,9 @@ details.card p{max-width:70ch;margin:8px 0 0}
 </style>
 <select id="mobileNav" aria-label="Kies een les"></select>
 <section class="card brief"><h2 id="bTitle"></h2><div id="theory" class="theory"></div>
+<div class="row" id="introGo" hidden><button class="primary" id="goFirst">Start met les 1.1</button></div>
 <div class="step" id="exBox"><h3>Voorbeeld</h3><p id="exTxt"></p><div class="row"><button id="exPlay" class="primary">▶ Speel voorbeeld</button><button id="exShow">Toon voorbeeld in de piano roll</button></div></div>
-<div class="step"><h3>Oefening</h3><div class="task" id="bTask"></div><div class="hint" id="bHint"></div><div class="row" id="ansRow" hidden><input id="answer" autocomplete="off" style="min-height:40px;width:220px"><button id="ansBtn" class="primary">Controleer</button></div><div class="row"><button id="startEx">Start de oefening</button><button id="tipBtn">Toon tip</button></div></div></section>
+<div class="step" id="taskBox"><h3>Oefening</h3><div class="task" id="bTask"></div><div class="hint" id="bHint"></div><div class="row" id="ansRow" hidden><input id="answer" autocomplete="off" style="min-height:40px;width:220px"><button id="ansBtn" class="primary">Controleer</button></div><div class="row"><button id="startEx">Start de oefening</button><button id="tipBtn">Toon tip</button></div></div></section>
 <section class="tools card" aria-label="Instellingen">
  <label>Tempo <input type="number" id="tempo" min="40" max="220" value="100" style="width:72px"></label>
  <label>Maatsoort <select id="ts"><option>4/4</option><option>3/4</option><option>6/8</option><option>12/8</option></select></label>
@@ -386,6 +389,12 @@ const L=[
  ex:{txt:'C – F – Fm – C: de a in het F-akkoord zakt naar ab. Een van de meest ontroerende wendingen in de pop.',bars:4,notes:()=>[...CH([60,64,67],0,4),...CH([60,65,69],4,4),...CH([60,65,68],8,4),...CH([60,64,67],12,4),...SEQ([36,41,41,36],0,4)]},
  task:'Speel I – bVI – bVII – I in C majeur, één akkoord per maat. Zet onder elk akkoord de grondnoot in de bas (tussen c1 en b1), op tel 1.',hint:'Kijk in de tabel welke akkoorden bVI en bVII zijn.',set:{bars:4,ts:'4/4',grid:1,focus:62},check:(n,st)=>progCheck(['C','Ab','Bb','C'],n,st)}
 ];
+const INTRO={id:'intro',m:-1,t:'Inleiding',intro:true,set:{bars:1,ts:'4/4',grid:1,focus:60},task:'',hint:'',check:()=>({ok:true,msg:''}),
+ th:['Deze app leert je <b>muziektheorie zoals je ze ziet in je DAW</b>: in de piano roll. Geen notenbalk, geen partituur. Elke noot is een blokje op een toonhoogte, elke afstand tel je in halve tonen.',
+ 'Waarom zo? Als producer werk je elke dag in de piano roll. Leer je de theorie meteen in die weergave, dan:',
+ '<ul><li><b>maak je sneller patronen</b>: akkoorden, toonladders en progressies worden vormen die je herkent en kunt verschuiven;</li><li><b>analyseer je sneller</b> wat er in een track of een MIDI-clip gebeurt;</li><li><b>spoor je sneller fouten op</b>: een noot die buiten het akkoord of de toonladder valt, zie en hoor je meteen.</li></ul>',
+ '<b>Zo werkt elke les:</b> eerst de <b>theorie</b>, dan een <b>voorbeeld</b> dat je kunt bekijken en beluisteren, en daarna een <b>oefening</b> in de piano roll die je meteen laat controleren. Een tip krijg je alleen als je erom vraagt. Rechts van de piano roll staat altijd het akkoordpaneel, en op het klavier links kun je elke noot beluisteren. Met "Exporteer MIDI" neem je je oefening mee naar je DAW.',
+ '<b>Afspraken:</b> noten schrijven we met een kleine letter (c, f#, bb), akkoorden met een hoofdletter (C, Am, G7). Octaafnummers volgen Ableton: c3 is de middelste c.']};
 L.filter(x=>['6.1','6.2'].includes(x.id)).forEach(x=>x.exBacking=true);
 
 
@@ -399,7 +408,7 @@ function total(){return st.bars*barLen(st)}
 function swingOff(s){const u=st.swingBase;const k=s/u;return st.swing&&Math.abs(k-Math.round(k))<1e-4&&Math.round(k)%2===1?st.swing/100*u/3:0}
 
 function nav(){
- let h='',o='';
+ let h=`<button data-id="intro" class="${les.id==='intro'?'on':''}"><span class="dot"></span>Inleiding</button>`,o=`<option value="intro" ${les.id==='intro'?'selected':''}>Inleiding</option>`;
  MODS.forEach((m,i)=>{h+=`<h3>${i+1} ${m}</h3>`;o+=`<optgroup label="${i+1} ${m}">`;L.filter(x=>x.m===i).forEach(x=>{h+=`<button data-id="${x.id}" class="${x===les?'on':''} ${done[x.id]?'done':''}"><span class="dot"></span>${x.id} ${x.t}</button>`;o+=`<option value="${x.id}" ${x===les?'selected':''}>${x.id} ${x.t}</option>`});o+='</optgroup>'});
   $('side').innerHTML=h;$('mobileNav').innerHTML=o;
  const n=L.filter(x=>done[x.id]).length;$('progress').textContent=`${n} van ${L.length} lessen voltooid`;
@@ -408,7 +417,7 @@ function curKey(){return mode==='ex'&&les.ex&&les.ex.key?les.ex.key:les.key}
 function theoryHTML(){
  const lens=[['Hele noot',4],['Halve noot',2],['Kwartnoot',1],['Achtste',0.5],['Zestiende',0.25]].map(([n,l])=>`<span>${n}</span><div class="trk">${Array.from({length:4/l},(_,i)=>`<i style="left:calc(${i*l*25}% + 2px);width:calc(${l*25}% - 4px)"></i>`).join('')}</div>`).join('');
  const it='<table class="tt"><tr><th>Halve tonen</th><th>Interval</th><th>Becijfering</th><th>Vanaf c3</th></tr>'+INT.map((x,i)=>`<tr><td>${i}</td><td>${x}</td><td>${FIG[i]}</td><td>${nm2(60+i)}</td></tr>`).join('')+'</table>';
- return les.th.map(x=>x===LEN_FIG?`<div class="lens">${lens}</div>`:x===INT_TABLE?it:x.startsWith('<')?x:`<p>${x}</p>`).join('');
+ return les.th.map(x=>x===LEN_FIG?`<div class="lens">${lens}</div>`:x===INT_TABLE?it:/^<(table|ul|p|div)/.test(x)?x:`<p>${x}</p>`).join('');
 }
 function applySet(o){const [a,b]=(o.ts||'4/4').split('/').map(Number);st={...st,bars:o.bars,num:a,den:b,grid:o.grid||les.set.grid,drums:!!o.drums,swing:0};syncTools()}
 function scrollTo(p){requestAnimationFrame(()=>{wrap.scrollTop=Math.max(0,(HIGH-p)*RH-wrap.clientHeight/2)})}
@@ -426,14 +435,16 @@ function startTask(){
  draw();scrollTo(q&&q.r>=24?q.r:les.set.focus);
 }
 function load(id){
- stop();les=L.find(x=>x.id===id)||L[0];q=les.gen?les.gen():null;
+ stop();les=id==='intro'?INTRO:(L.find(x=>x.id===id)||L[0]);q=les.gen?les.gen():null;
  $('lessonTitle').textContent=les.id==='vrij'?'Vrij spelen':`Les ${les.id} – ${les.t}`;
  $('theory').innerHTML=theoryHTML();
  $('exBox').hidden=!les.ex;if(les.ex)$('exTxt').textContent=les.ex.txt;
  $('bTask').textContent=typeof les.task==='function'?les.task(q):les.task;
  const hn=typeof les.hint==='function'?les.hint(q):les.hint;$('bHint').textContent=hn?'Tip: '+hn:'';tip(false);$('tipBtn').style.display=hn?'':'none';
  $('newTask').style.display=les.gen?'':'none';$('ansRow').hidden=!les.answer;$('answer').value='';$('answer').placeholder=les.answer||'';
- nav();if(les.ex)showExample(false);else startTask();
+ document.querySelector('main').classList.toggle('intro',!!les.intro);$('introGo').hidden=!les.intro;
+ nav();if(les.intro){stop();setMode('task');$('bTitle').textContent='Welkom: muziektheorie in een DAW';$('lessonTitle').textContent='Inleiding';try{location.hash='les-intro'}catch(e){}return}
+ if(les.ex)showExample(false);else startTask();
  try{location.hash='les-'+id.replace('.','-')}catch(e){}
 }
 function syncTools(){
@@ -583,6 +594,7 @@ $('exShow').onclick=()=>showExample(false);
 $('startEx').onclick=()=>startTask();
 $('ansBtn').onclick=()=>{if(mode==='ex')startTask();$('check').click()};
 $('answer').addEventListener('keydown',e=>{if(e.key==='Enter')$('ansBtn').click()});
+$('goFirst').onclick=()=>load('1.1');
 $('tipBtn').onclick=()=>tip($('bHint').hidden);
 $('undo').onclick=()=>{if(hist.length){notes=JSON.parse(hist.pop());draw()}};
 $('clear').onclick=()=>{if(notes.length){hist.push(JSON.stringify(notes));notes=[];draw()}};
@@ -632,7 +644,7 @@ $('export').onclick=async()=>{
 if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{})}
 
 const h=(location.hash||'').replace('#les-','').replace('-','.');
-load(L.some(x=>x.id===h)?h:'4.1');
+load(L.some(x=>x.id===h)?h:'intro');
 }
 </script>
 </body>
