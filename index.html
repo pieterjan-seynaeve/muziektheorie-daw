@@ -123,6 +123,7 @@ details.card p{max-width:70ch;margin:8px 0 0}
  <span class="sp"></span>
  <button id="export">Exporteer MIDI</button>
 </div>
+<p class="small" style="text-align:center;margin:8px 0 24px">Gemaakt door Pieterjan Seynaeve</p>
 </main>
 </div>
 <script>
@@ -494,7 +495,13 @@ function panelUpd(t){
  if(ch&&ch.root!=null&&ch.q!=null){
   const rn=ch.rn,rp=ps.find(p=>p%12===ch.root);
   const sp=p=>spell(rn,p,(p-ch.root+120)%12,ch.q);
-  html='Noten: '+ps.map(sp).join(' – ')+'<br>'+ps.filter(p=>p!==rp).map(p=>`${sp(rp)} → ${sp(p)}: ${iv(((p-rp)%12+12)%12||12)}`).join('<br>');
+  const role=p=>{const d=((p-ch.root)%12+12)%12,q=ch.q;
+   if(d===0)return'grondnoot (1)';if(d===3)return'kleine terts (b3)';if(d===4)return'grote terts (3)';if(d===7)return'reine kwint (5)';
+   if(d===6)return'verminderde kwint (b5)';if(d===8)return q==='aug'?'overmatige kwint (#5)':'kleine sext (b6)';
+   if(d===2)return['sus2'].includes(q)?'grote secunde (2)':'noon (9)';if(d===5)return'reine kwart (4)';
+   if(d===9)return q==='dim7'?'verminderde septiem (bb7)':'grote sext (6)';if(d===10)return'kleine septiem (b7)';if(d===11)return'grote septiem (7)';return INT[d]};
+  const asc=[...ps].sort((x,y)=>x-y);
+  html='<div style="margin-bottom:4px">Opbouw (zoals in de piano roll, bas onderaan):</div>'+[...asc].reverse().map(p=>`<div>${sp(p)} – ${role(p)}${p===asc[0]?' <b>bas</b>':''}</div>`).join('');
  }else if(ps.length>1)html=ps.slice(1).map(p=>`${nm2(ps[0])} → ${nm2(p)}: ${iv(p-ps[0])}`).join('<br>');
  else if(ps.length)html=nm2(ps[0]);
  $('chInts').innerHTML=html;
