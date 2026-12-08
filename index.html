@@ -608,7 +608,21 @@ function sound(p,when,dur){
  if(st.drums&&!DRUMS[p])return;
  if(st.drums){
   if(p===36){const o=a.createOscillator();o.frequency.setValueAtTime(150,when);o.frequency.exponentialRampToValueAtTime(45,when+0.15);g.gain.setValueAtTime(0.9,when);g.gain.exponentialRampToValueAtTime(0.001,when+0.4);o.connect(g);srcs=[o];o.start(when);o.stop(when+0.45)}
-  else{const n=noise(),f=a.createBiquadFilter();const hat=p>=42;f.type=hat?'highpass':'bandpass';f.frequency.value=hat?7000:(p===39?1500:1800);const len=hat?(p===46?0.3:0.06):(p===39?0.18:0.2);g.gain.setValueAtTime(hat?0.35:0.7,when);g.gain.exponentialRampToValueAtTime(0.001,when+len);n.connect(f);f.connect(g);srcs=[n];n.start(when);n.stop(when+len+0.05)}
+  else if(p===38){/* snare: toonlichaam + ruis */
+   const o=a.createOscillator(),og=a.createGain();o.type='triangle';o.frequency.setValueAtTime(190,when);o.frequency.exponentialRampToValueAtTime(140,when+0.08);
+   og.gain.setValueAtTime(0.7,when);og.gain.exponentialRampToValueAtTime(0.001,when+0.12);o.connect(og);og.connect(g);
+   const n=noise(),hp=a.createBiquadFilter(),ng=a.createGain();hp.type='highpass';hp.frequency.value=1800;ng.gain.setValueAtTime(0.55,when);ng.gain.exponentialRampToValueAtTime(0.001,when+0.22);n.connect(hp);hp.connect(ng);ng.connect(g);
+   g.gain.value=1;srcs=[o,n];o.start(when);o.stop(when+0.15);n.start(when);n.stop(when+0.25)}
+  else if(p===39){/* clap: drie snelle ruisstoten + staart */
+   const n=noise(),bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1100;bp.Q.value=0.9;n.connect(bp);bp.connect(g);
+   g.gain.setValueAtTime(0,when);[0,0.011,0.022].forEach(d=>{g.gain.setValueAtTime(0.9,when+d);g.gain.exponentialRampToValueAtTime(0.08,when+d+0.009)});
+   g.gain.setValueAtTime(0.75,when+0.032);g.gain.exponentialRampToValueAtTime(0.001,when+0.28);srcs=[n];n.start(when);n.stop(when+0.3)}
+  else if(p===37){/* rimshot: korte houtachtige tik */
+   const o1=a.createOscillator(),o2=a.createOscillator(),hp=a.createBiquadFilter();o1.type='square';o2.type='triangle';o1.frequency.value=1650;o2.frequency.value=460;hp.type='highpass';hp.frequency.value=380;
+   o1.connect(hp);o2.connect(hp);hp.connect(g);g.gain.setValueAtTime(0.45,when);g.gain.exponentialRampToValueAtTime(0.001,when+0.045);srcs=[o1,o2];srcs.forEach(o=>{o.start(when);o.stop(when+0.06)})}
+  else{/* hi-hats */
+   const n=noise(),hp=a.createBiquadFilter(),pk=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=7000;pk.type='peaking';pk.frequency.value=10000;pk.gain.value=6;
+   const len=p===46?0.35:0.05;n.connect(hp);hp.connect(pk);pk.connect(g);g.gain.setValueAtTime(0.32,when);g.gain.exponentialRampToValueAtTime(0.001,when+len);srcs=[n];n.start(when);n.stop(when+len+0.05)}
  }else if(inst==='piano'){
   const f=440*Math.pow(2,(p-69)/12),lp=a.createBiquadFilter();lp.type='lowpass';
   const decay=Math.max(0.6,3.2-(p-36)*0.035),v=0.22,end=when+dur;
