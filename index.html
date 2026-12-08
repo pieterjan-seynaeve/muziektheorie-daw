@@ -100,8 +100,7 @@ details.card p{max-width:70ch;margin:8px 0 0}
  <label>Maten <select id="bars"><option>1</option><option>2</option><option>3</option><option>4</option><option>8</option></select></label>
  <label>Swing <input type="range" id="swing" min="0" max="100" value="0"><span id="swingV">0%</span></label>
  <label>Swing op <select id="swingBase"><option value="0.25">1/16</option><option value="0.5">1/8</option></select></label>
- <label>Klank <select id="inst"><option value="piano">Piano</option><option value="synth">Synth</option></select></label>
- <label id="drumsLbl" title="c1 = kick, d#1 = clap, f#1 = hi-hat"><input type="checkbox" id="drums"> Drumklanken (c1 kick, d#1 clap, f#1 hi-hat)</label>
+ <label>Klank <select id="inst"><option value="piano">Piano</option><option value="synth">Synth</option><option value="drums" id="drumOpt">Drums</option></select></label>
  <label><input type="checkbox" id="loop" checked> Loop</label>
 </section>
 <div class="rollrow">
@@ -465,10 +464,10 @@ function load(id){
  try{location.hash='les-'+id.replace('.','-')}catch(e){}
 }
 function syncTools(){
- $('inst').value=inst;
+ $('inst').value=st.drums?'drums':inst;
  $('ts').value=`${st.num}/${st.den}`;$('bars').value=st.bars;$('tempo').value=st.tempo;
  const g=[...$('grid').options].find(o=>near(+o.value,st.grid));if(g)$('grid').value=g.value;
- $('swing').value=st.swing;$('swingBase').value=String(st.swingBase);$('swingV').textContent=st.swing+'%';$('drums').checked=st.drums;$('drumsLbl').hidden=!(les&&les.set&&les.set.drums);
+ $('swing').value=st.swing;$('swingBase').value=String(st.swingBase);$('swingV').textContent=st.swing+'%';$('drumOpt').hidden=$('drumOpt').disabled=!(les&&les.set&&les.set.drums);
 }
 function tip(on){$('bHint').hidden=!on;$('tipBtn').textContent=on?'Verberg tip':'Toon tip'}
 function fb(t,c){const e=$('fb');e.textContent=t;e.className='fb '+(c||'')}
@@ -632,8 +631,7 @@ $('grid').onchange=e=>{st.grid=+e.target.value;draw()};
 $('bars').onchange=e=>{st.bars=+e.target.value;notes=notes.filter(n=>n.s<total());notes.forEach(n=>n.l=Math.min(n.l,total()-n.s));stop();draw()};
 $('swingBase').onchange=e=>{st.swingBase=+e.target.value;draw()};
 $('swing').oninput=e=>{st.swing=+e.target.value;$('swingV').textContent=st.swing+'%';draw()};
-$('drums').onchange=e=>{st.drums=e.target.checked};
-$('inst').onchange=e=>{inst=e.target.value;try{localStorage.setItem('prt-inst',inst)}catch(x){}};
+$('inst').onchange=e=>{const v=e.target.value;if(v==='drums'){st.drums=true;return}st.drums=false;inst=v;try{localStorage.setItem('prt-inst',inst)}catch(x){}};
 $('side').onclick=e=>{const b=e.target.closest('button[data-id]');if(b)load(b.dataset.id)};
 $('mobileNav').onchange=e=>load(e.target.value);
 new ResizeObserver(()=>draw()).observe(wrap);
