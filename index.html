@@ -107,7 +107,7 @@ details.card p{max-width:70ch;margin:8px 0 0}
 <div class="rollrow">
  <div class="rollwrap" id="wrap"><canvas id="roll"></canvas></div>
  <aside class="chord" aria-live="polite">
-  <div class="lbl">Akkoord</div>
+  <div class="lbl" id="panelLbl">Akkoord</div>
   <div id="chSym">–</div>
   <div id="chAlt" class="lbl"></div>
   <div id="chName"></div>
@@ -499,6 +499,16 @@ function noteLabel(n,w){
  return w>58?nm2(n.p):nm(n.p);
 }
 function panelUpd(t){
+ $('panelLbl').textContent=les.set&&les.set.drums?'Ritme':'Akkoord';
+ if(les.set&&les.set.drums){
+  const bl=barLen(st),bu=4/st.den,inb=t%bl,bar=Math.floor(t/bl+1e-6)+1,beat=Math.floor(inb/bu+1e-6)+1,six=Math.floor((inb%bu)/0.25+1e-6)+1;
+  const DN={36:'kick',37:'rimshot',38:'snare',39:'clap',42:'hi-hat (gesloten)',46:'hi-hat (open)'};
+  const LN=l=>near(l,4)?'hele noot':near(l,2)?'halve noot':near(l,1)?'kwartnoot':near(l,0.5)?'achtste':near(l,0.25)?'zestiende':near(l,1/3)?'achtste triool':near(l,1/6)?'zestiende triool':(Math.round(l*100)/100)+' tel';
+  const here=notes.filter(n=>n.s<=t+1e-6&&n.s+n.l>t+1e-6).sort((x,y)=>y.p-x.p);
+  $('chSym').textContent=`${bar}.${beat}.${six}`;$('chAlt').textContent='';$('chName').textContent='Positie (maat.tel.zestiende)';$('chRoman').textContent='';
+  $('chInts').innerHTML=here.length?here.map(n=>`<div>${nm(n.p)}${st.drums&&DN[n.p]?' – '+DN[n.p]:''}: ${LN(n.l)}</div>`).join(''):'Geen noten op deze positie';
+  $('chBars').innerHTML=Array.from({length:st.bars},(_,i)=>`<span>Maat ${i+1}</span><b>${notes.filter(n=>n.s>=i*bl-1e-6&&n.s<(i+1)*bl-1e-6).length} noten</b>`).join('');
+  return}
  if(les.hidePanel&&mode==='task'){$('chSym').textContent='?';$('chAlt').textContent='';$('chName').textContent='Benoem het zelf';$('chRoman').textContent='';$('chInts').innerHTML='';$('chBars').innerHTML='';return}
  const all=[...notes,...backing()];
  const ps=[...new Set(chordAt(all,t))].sort((a,b)=>a-b);const ch=detect(ps);
