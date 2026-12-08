@@ -130,7 +130,8 @@ details.card p{max-width:70ch;margin:8px 0 0}
 </div>
 <script>
 {
-const LOW=24,HIGH=96,RH=14,KW=58;
+const LOW=24,HIGH=96,RH=14;let KW=58;
+const DRUMS={36:'kick',37:'rimshot',38:'snare',39:'clap',42:'hi-hat dicht',46:'hi-hat open'};
 const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const CN=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
 const INT=['Prime','Kleine secunde','Grote secunde','Kleine terts','Grote terts','Reine kwart','Tritonus','Reine kwint','Kleine sext','Grote sext','Kleine septiem','Grote septiem','Octaaf'];
@@ -221,7 +222,7 @@ const L=[
  th:['De horizontale as is <b>tijd</b>. Dikke lijnen geven het begin van een maat aan, dunnere lijnen de tellen. In een 4/4-maat zitten vier tellen. De <b>lengte van een blokje</b> is de duur van de noot:',LEN_FIG,
  '<table class="tt"><tr><th>Noot</th><th>Duur in 4/4</th><th>Per maat</th><th>Raster in Ableton</th></tr><tr><td>Hele noot</td><td>4 tellen</td><td>1</td><td>1 Bar</td></tr><tr><td>Halve noot</td><td>2 tellen</td><td>2</td><td>1/2</td></tr><tr><td>Kwartnoot</td><td>1 tel</td><td>4</td><td>1/4</td></tr><tr><td>Achtste</td><td>½ tel</td><td>8</td><td>1/8</td></tr><tr><td>Zestiende</td><td>¼ tel</td><td>16</td><td>1/16</td></tr></table>',
  'Ableton nummert posities als <b>maat.tel.zestiende</b>: 1.1.1 is het begin van maat 1, 1.3.1 is tel 3. Het tempo in BPM zegt hoeveel tellen er per minuut zijn: bij 120 BPM duurt een tel een halve seconde.'],
- ex:{txt:'Maat 1: een hele noot. Maat 2: twee halve. Maat 3: vier kwartnoten. Maat 4: vier achtsten en daarna acht zestienden.',bars:4,notes:()=>[N(60,0,4),N(60,4,2),N(60,6,2),...SEQ([60,60,60,60],8,1),...SEQ([60,60,60,60],12,0.5),...SEQ([60,60,60,60,60,60,60,60],14,0.25)]},
+ ex:{txt:'Maat 1: een hele noot. Maat 2: twee halve. Maat 3: vier kwartnoten. Maat 4: vier achtsten en daarna acht zestienden.',bars:4,drums:false,notes:()=>[N(60,0,4),N(60,4,2),N(60,6,2),...SEQ([60,60,60,60],8,1),...SEQ([60,60,60,60],12,0.5),...SEQ([60,60,60,60,60,60,60,60],14,0.25)]},
  task:'Bouw over twee maten een four-on-the-floor kick op c1 (elke tel) en een clap op d#1 op tel 2 en 4.',hint:'Kick: 8 noten op c1. Clap: 4 noten op d#1. Hi-hats op f#1 mag je vrij toevoegen.',set:{bars:2,ts:'4/4',grid:0.25,drums:true,focus:40},
  check:n=>{const k=n.filter(x=>x.p===36).map(x=>x.s),c=n.filter(x=>x.p===39).map(x=>x.s);const kOk=setEq(k,[0,1,2,3,4,5,6,7]),cOk=setEq(c,[1,3,5,7]);if(kOk&&cOk)return{ok:true,msg:'Juist! Kick op elke tel, clap op 2 en 4: de klassieke backbeat.'};return{ok:false,msg:(kOk?'':'De kick (c1) moet precies op elke tel staan, 8 noten. ')+(cOk?'':'De clap (d#1) hoort op tel 2 en 4 van elke maat.')}}},
 {id:'1.3',m:0,t:'Halve en hele tonen',
@@ -440,7 +441,7 @@ function scrollTo(p){requestAnimationFrame(()=>{wrap.scrollTop=Math.max(0,(HIGH-
 function setMode(m){mode=m;['check','undo','clear','newTask'].forEach(id=>$(id).disabled=m==='ex');$('startEx').className=m==='ex'?'primary':'';$('startEx').textContent=m==='ex'?'Start de oefening':'Begin opnieuw';
  $('bTitle').innerHTML=(les.id==='vrij'?'Vrij spelen':`${les.id} ${les.t}`)+(m==='ex'?'<span class="mode">Voorbeeld</span>':'')}
 function showExample(playIt){
- stop();if(!les.ex)return;applySet({...les.set,...les.ex,ts:'4/4',grid:les.ex.grid||les.set.grid,drums:les.ex.drums||les.set.drums});
+ stop();if(!les.ex)return;applySet({...les.set,...les.ex,ts:'4/4',grid:les.ex.grid||les.set.grid,drums:('drums' in les.ex)?les.ex.drums:les.set.drums});
  notes=les.ex.notes();hist=[];setMode('ex');
  fb('Je bekijkt het voorbeeld. Speel het af, kijk naar het akkoordpaneel en klik daarna op "Start de oefening".','');
  draw();const ps=notes.map(n=>n.p);scrollTo((Math.min(...ps)+Math.max(...ps))/2);if(playIt)start();
@@ -474,6 +475,7 @@ function fb(t,c){const e=$('fb');e.textContent=t;e.className='fb '+(c||'')}
 function backing(){if(mode==='ex'&&!les.exBacking)return[];return les.backing?les.backing(st):[]}
 
 function draw(){
+ KW=st.drums?104:58;
  const W=wrap.clientWidth,H=(HIGH-LOW+1)*RH,dpr=window.devicePixelRatio||1;
  if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px'}
  const c=ctx2;c.setTransform(dpr,0,0,dpr,0,0);
@@ -483,7 +485,14 @@ function draw(){
  const T=total(),bp=(W-KW)/T,X=t=>KW+t*bp,Y=p=>(HIGH-p)*RH;
  c.fillStyle=panel;c.fillRect(0,0,W,H);
  const sc=les.scale?pcsOf(les.scale.t,les.scale.iv):null;
+ const DM=st.drums;
  for(let p=LOW;p<=HIGH;p++){const y=Y(p),blk=[1,3,6,8,10].includes(p%12);
+  if(DM){const on=!!DRUMS[p];
+   c.fillStyle=on?panel:(dark?'#121417':'#dde1e5');c.fillRect(KW,y,W-KW,RH);
+   c.fillStyle=p===keyDown?'#ff5233':on?(dark?'#2b3036':'#ffffff'):(dark?'#0d0f11':'#c9ced3');c.fillRect(0,y,KW-2,RH);
+   c.fillStyle=line;c.fillRect(0,y+RH-1,W,0.6);
+   c.fillStyle=on?(dark?'#eef0f2':'#121417'):(dark?'#3a4047':'#9aa3ab');c.font=(on?'600 ':'')+'9.5px Inter, sans-serif';
+   c.fillText(on?`${nm(p)} ${DRUMS[p]}`:nm(p),4,y+RH-3.5);continue}
   c.fillStyle=blk?(dark?'#15181b':'#eceff2'):panel;c.fillRect(KW,y,W-KW,RH);
   if(sc&&sc.includes(p%12)){c.fillStyle='rgba(255,82,51,0.08)';c.fillRect(KW,y,W-KW,RH)}
   if(sc&&p%12===les.scale.t){c.fillStyle='rgba(255,82,51,0.10)';c.fillRect(KW,y,W-KW,RH)}
@@ -507,6 +516,7 @@ function draw(){
  panelUpd(pt==null?0:pt);
 }
 function noteLabel(n,w){
+ if(st.drums&&DRUMS[n.p])return DRUMS[n.p];
  const ps=[...new Set(chordAt([...notes,...backing()],n.s))];const ch=detect(ps);
  if(ch&&ch.q!=null&&ch.root!=null)return spell(ch.rn,n.p,(n.p-ch.root+120)%12,ch.q);
  const K=curKey();if(K&&BLK(n.p%12)){const fl=[5,10,3,8,1].includes(K.minor?(K.t+3)%12:K.t);return ((fl?FL:NN)[n.p%12]+(Math.floor(n.p/12)-2)).toLowerCase()}
@@ -516,7 +526,7 @@ function panelUpd(t){
  $('panelLbl').textContent=les.set&&les.set.drums?'Ritme':'Akkoord';
  if(les.set&&les.set.drums){
   const bl=barLen(st),bu=4/st.den,inb=t%bl,bar=Math.floor(t/bl+1e-6)+1,beat=Math.floor(inb/bu+1e-6)+1,six=Math.floor((inb%bu)/0.25+1e-6)+1;
-  const DN={36:'kick',37:'rimshot',38:'snare',39:'clap',42:'hi-hat (gesloten)',46:'hi-hat (open)'};
+  const DN=DRUMS;
   const LN=l=>near(l,4)?'hele noot':near(l,2)?'halve noot':near(l,1)?'kwartnoot':near(l,0.5)?'achtste':near(l,0.25)?'zestiende':near(l,1/3)?'achtste triool':near(l,1/6)?'zestiende triool':(Math.round(l*100)/100)+' tel';
   const here=notes.filter(n=>n.s<=t+1e-6&&n.s+n.l>t+1e-6).sort((x,y)=>y.p-x.p);
   $('chSym').textContent=`${bar}.${beat}.${six}`;$('chAlt').textContent='';$('chName').textContent='Positie (maat.tel.zestiende)';$('chRoman').textContent='';
@@ -550,6 +560,7 @@ const snap=t=>Math.round(Math.floor(t/st.grid+1e-6)*st.grid*1e6)/1e6;
 let drag=null;
 cv.addEventListener('pointerdown',e=>{
  audio();const P=pos(e);
+ if(st.drums&&!DRUMS[P.p]&&P.x>=KW){fb('In de drumlessen plaats je noten alleen op de rijen met een drumklank.','');return}
  if(P.x<KW){sound(P.p,audioCtx.currentTime,0.6);keyDown=P.p;draw();setTimeout(()=>{keyDown=null;draw()},350);return}
  if(mode==='ex'){fb('Dit is het voorbeeld. Klik op "Start de oefening" om zelf noten te plaatsen.','');return}
  cv.setPointerCapture(e.pointerId);
@@ -562,7 +573,7 @@ cv.addEventListener('pointerdown',e=>{
 cv.addEventListener('pointermove',e=>{const P=pos(e);
  if(!drag){hover=P.x>KW?P.t:null;if(!play)draw();return}
  const n=drag.n;
- if(drag.mode==='mv'){const dt=Math.round((P.t-drag.t0)/st.grid)*st.grid,dp=P.p-drag.p0;const s=Math.max(0,Math.min(total()-n.l,Math.round((drag.s0+dt)*1e6)/1e6)),p=Math.max(LOW,Math.min(HIGH,drag.pp0+dp));if(s!==n.s||p!==n.p){if(p!==n.p)sound(p,audioCtx.currentTime,0.2);n.s=s;n.p=p;drag.moved=true}}
+ if(drag.mode==='mv'){const dt=Math.round((P.t-drag.t0)/st.grid)*st.grid,dp=P.p-drag.p0;const s=Math.max(0,Math.min(total()-n.l,Math.round((drag.s0+dt)*1e6)/1e6));let p=Math.max(LOW,Math.min(HIGH,drag.pp0+dp));if(st.drums&&!DRUMS[p])p=n.p;if(s!==n.s||p!==n.p){if(p!==n.p)sound(p,audioCtx.currentTime,0.2);n.s=s;n.p=p;drag.moved=true}}
  else{const l=Math.max(st.grid,Math.round((P.t-n.s)/st.grid)*st.grid);n.l=Math.min(Math.round(l*1e6)/1e6,total()-n.s);drag.moved=true}
  hover=P.t;draw();
 });
@@ -577,7 +588,8 @@ function audio(){if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitA
 function noise(){const b=audioCtx.createBuffer(1,audioCtx.sampleRate*0.5,audioCtx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const s=audioCtx.createBufferSource();s.buffer=b;return s}
 function sound(p,when,dur){
  const a=audioCtx,g=a.createGain();g.connect(master);let srcs=[];
- if(st.drums&&[36,37,38,39,40,42,44,46].includes(p)){
+ if(st.drums&&!DRUMS[p])return;
+ if(st.drums){
   if(p===36){const o=a.createOscillator();o.frequency.setValueAtTime(150,when);o.frequency.exponentialRampToValueAtTime(45,when+0.15);g.gain.setValueAtTime(0.9,when);g.gain.exponentialRampToValueAtTime(0.001,when+0.4);o.connect(g);srcs=[o];o.start(when);o.stop(when+0.45)}
   else{const n=noise(),f=a.createBiquadFilter();const hat=p>=42;f.type=hat?'highpass':'bandpass';f.frequency.value=hat?7000:(p===39?1500:1800);const len=hat?(p===46?0.3:0.06):(p===39?0.18:0.2);g.gain.setValueAtTime(hat?0.35:0.7,when);g.gain.exponentialRampToValueAtTime(0.001,when+len);n.connect(f);f.connect(g);srcs=[n];n.start(when);n.stop(when+len+0.05)}
  }else if(inst==='piano'){
