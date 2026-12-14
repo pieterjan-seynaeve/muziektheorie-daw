@@ -475,7 +475,7 @@ const L=[
  th:['Een melodie klinkt verbonden met de harmonie als ze op de belangrijke momenten op een <b>akkoordtoon</b> staat: grondnoot, terts of kwint van het akkoord dat dan klinkt. De sterkste tel is tel 1.',
  'Tussen die ankerpunten mag je vrij bewegen met <b>doorgangstonen</b> (stapsgewijs naar de volgende akkoordtoon) en <b>wisseltonen</b> (even weg en terug).',
  '<table class="tt"><tr><th>Akkoord</th><th>Akkoordtonen</th></tr><tr><td>C</td><td>c e g</td></tr><tr><td>G</td><td>g b d</td></tr><tr><td>Am</td><td>a c e</td></tr><tr><td>F</td><td>f a c</td></tr></table>'],
- ex:{txt:'Boven C – G – Am – F (grijs) landt de melodie op tel 1 telkens op een akkoordtoon: e, d, c, a. Gele noten zijn akkoordtonen, blauwe noten zijn doorgangstonen.',bars:4,notes:()=>{const ch=[[0,4,7],[7,11,2],[9,0,4],[5,9,0]];return[N(76,0,1.5),N(74,1.5,0.5),N(72,2,1),N(74,3,1),N(74,4,2),N(71,6,1),N(72,7,1),N(72,8,2),N(71,10,1),N(69,11,1),N(69,12,4)].map(n=>ch[Math.floor(n.s/4)].includes(n.p%12)?n:{...n,col:'#5296A5'})}},
+ ex:{txt:'Boven C – G – Am – F (grijs) landt de melodie op tel 1 telkens op een akkoordtoon: e, d, c, a. Blauwe noten zijn akkoordtonen, gele noten zijn doorgangstonen.',bars:4,notes:()=>{const ch=[[0,4,7],[7,11,2],[9,0,4],[5,9,0]];return[N(76,0,1.5),N(74,1.5,0.5),N(72,2,1),N(74,3,1),N(74,4,2),N(71,6,1),N(72,7,1),N(72,8,2),N(71,10,1),N(69,11,1),N(69,12,4)].map(n=>ch[Math.floor(n.s/4)].includes(n.p%12)?n:{...n,col:'#F7B538'})}},
  panelChords:()=>{const P={C:[0,4,7],G:[7,11,2],Am:[9,0,4],F:[5,9,0],Em:[4,7,11],Dm:[2,5,9]};const c=(q&&q.c&&mode!=='ex')?q.c:['C','G','Am','F'];return c.map(x=>({sym:x,pcs:P[x]}))},
  gen:()=>{const V={C:[48,52,55,60],G:[43,55,59,62],Am:[45,57,60,64],F:[41,53,57,60],Em:[40,52,55,59],Dm:[38,50,53,57]},P={C:[0,4,7],G:[7,11,2],Am:[9,0,4],F:[5,9,0],Em:[4,7,11],Dm:[2,5,9]};const c=rnd([['C','G','Am','F'],['Am','F','C','G'],['C','F','G','C'],['F','G','Em','Am'],['Dm','G','C','Am']]);return{c,chs:c.map(x=>V[x]),pcs:c.map(x=>P[x])}},
  task:q=>`Schrijf zelf een melodie (vanaf c4) boven ${q.c.join(' – ')} die op elke tel 1 op een akkoordtoon landt.`,hint:q=>'Zet eerst op elke tel 1 een akkoordtoon, verbind ze daarna met doorgangstonen.',backing:st=>backingChords(q&&q.chs&&mode!=='ex'?q.chs:C_G_AM_F,barLen(st)),set:{bars:4,ts:'4/4',grid:0.5,focus:70},
@@ -509,7 +509,7 @@ const L=[
  'Op V7 zit de tritonus er al in (b – f in G7). Daar verandert regel 2 niets: het akkoord is al dominant.',
  'Pas je de twee regels toe op elke trap van C majeur, dan krijg je dit overzicht:','<div style="overflow-x:auto"><table class="tt"><tr><th>Akkoord</th><th>9</th><th>11</th><th>13</th></tr><tr><td>Cmaj7 (Imaj7)</td><td><b>d</b></td><td style="color:var(--bad);font-weight:600">f – avoid (regel 1)</td><td><b>a</b></td></tr><tr><td>Dm7 (ii7)</td><td><b>e</b></td><td><b>g</b></td><td style="color:var(--bad);font-weight:600">b – avoid (regel 2)</td></tr><tr><td>Em7 (iii7)</td><td style="color:var(--bad);font-weight:600">f (b9) – avoid (regel 1)</td><td><b>a</b></td><td style="color:var(--bad);font-weight:600">c (b13) – avoid (regel 1)</td></tr><tr><td>Fmaj7 (IVmaj7)</td><td><b>g</b></td><td style="color:var(--bad);font-weight:600">b (#11) – avoid (regel 2)</td><td><b>d</b></td></tr><tr><td>G7 (V7)</td><td><b>a</b></td><td style="color:var(--bad);font-weight:600">c – avoid (regel 1)</td><td><b>e</b></td></tr><tr><td>Am7 (vi7)</td><td><b>b</b></td><td><b>d</b></td><td style="color:var(--bad);font-weight:600">f (b13) – avoid (regel 1)</td></tr><tr><td>Bm7b5 (viiø7)</td><td style="color:var(--bad);font-weight:600">c (b9) – avoid (regel 1)</td><td><b>e</b></td><td><b>g</b> (b13)</td></tr></table></div>',
  'Vetgedrukt zijn de bruikbare tensions, in het <span style="color:var(--bad);font-weight:600">rood</span> de avoid notes. In de praktijk zet je een tension meestal bovenaan in het akkoord, en laat je de kwint soms weg om plaats te maken.'],
- ex:{txt:'Cmaj9 (d erbij), Dm11 (g erbij), G13 (e erbij) en Am9 (b erbij). Telkens één tension bovenop de vierklank. De blauwe noot is de tension, de gele noten zijn de vierklank.',bars:4,notes:()=>{const T=[[0,74],[4,79],[8,76],[12,71]];return[...CH([60,64,67,71,74],0,4),...CH([62,65,69,72,79],4,4),...CH([55,59,62,65,76],8,4),...CH([57,60,64,67,71],12,4),...SEQ([36,38,43,45],0,4)].map(n=>T.some(([s,p])=>n.s===s&&n.p===p&&!(s===12&&false))?{...n,col:'#5296A5'}:n)}},
+ ex:{txt:'Cmaj9 (d erbij), Dm11 (g erbij), G13 (e erbij) en Am9 (b erbij). Telkens één tension bovenop de vierklank. De gele noot is de tension, de blauwe noten zijn de vierklank.',bars:4,notes:()=>{const T=[[0,74],[4,79],[8,76],[12,71]];return[...CH([60,64,67,71,74],0,4),...CH([62,65,69,72,79],4,4),...CH([55,59,62,65,76],8,4),...CH([57,60,64,67,71],12,4),...SEQ([36,38,43,45],0,4)].map(n=>T.some(([s,p])=>n.s===s&&n.p===p&&!(s===12&&false))?{...n,col:'#F7B538'}:n)}},
  gen:()=>{const d=ri(0,6);return{d,ps:DIA(0,d,true),bass:DBASS(0,d)}},
  task:q=>`De vierklank ${detect(DIA(0,q.d,true)).sym} staat in de piano roll (grijs). Voeg één bruikbare tension toe (9, 11 of 13), boven c4.`,
  hint:q=>'Zoek een noot uit C majeur die een hele toon boven een akkoordnoot ligt en geen tritonus vormt met een akkoordnoot. Kijk in het overzicht.',
@@ -657,17 +657,17 @@ function draw(){
  c.fillStyle=muted;
  const drawN=(n,ghost)=>{const x=X(n.s+swingOff(n.s)),w=Math.max(4,n.l*bp-2),y=Y(n.p);
   const given=ghost&&les.hidePanel;
-  c.fillStyle=given?'#5296A5':ghost?(dark?'rgba(200,210,220,0.30)':'rgba(40,50,60,0.24)'):(n.col||'#F7B538');c.beginPath();c.roundRect(x+1,y+1.5,w,RH-3,3);c.fill();
+  c.fillStyle=given?'#2f6470':ghost?(dark?'rgba(200,210,220,0.30)':'rgba(40,50,60,0.24)'):(n.col||'#5296A5');c.beginPath();c.roundRect(x+1,y+1.5,w,RH-3,3);c.fill();
   c.strokeStyle=ghost&&!given?(dark?'rgba(200,210,220,0.5)':'rgba(40,50,60,0.4)'):'rgba(0,0,0,0.25)';c.stroke();
-  if(w>30){c.fillStyle=ghost&&!given?(dark?'#dfe4e8':'#30363d'):(given||n.col)?'#fff':'#1d1d1b';c.font='600 '+(RH>=18?10:9)+'px Barlow, sans-serif';c.fillText(ghost?nm2(n.p):noteLabel(n,w),x+4,y+RH/2+3.5)}};
+  if(w>30){c.fillStyle=ghost&&!given?(dark?'#dfe4e8':'#30363d'):n.col?'#1d1d1b':'#fff';c.font='600 '+(RH>=18?10:9)+'px Barlow, sans-serif';c.fillText(ghost?nm2(n.p):noteLabel(n,w),x+4,y+RH/2+3.5)}};
  backing().forEach(n=>drawN(n,true));notes.forEach(n=>drawN(n,false));
  const pt=play?play.pos:hover;
- if(pt!=null){c.fillStyle=play?'#5296A5':muted;c.fillRect(X(pt),0,play?2:1,H)}
+ if(pt!=null){c.fillStyle=play?'#F7B538':muted;c.fillRect(X(pt),0,play?2:1,H)}
  const fs=Math.min(11,Math.max(9,RH-5)),base=y=>y+RH/2+fs*0.35;
  for(let p=LOW;p<=HIGH;p++){const y=Y(p),blk=[1,3,6,8,10].includes(p%12);
-  if(DM){const on=!!DRUMS[p];c.fillStyle=p===keyDown?'#F7B538':on?(dark?'#2b3036':'#ffffff'):(dark?'#0d0f11':'#c9ced3');c.fillRect(sx,y,KW-2,RH);
+  if(DM){const on=!!DRUMS[p];c.fillStyle=p===keyDown?'#5296A5':on?(dark?'#2b3036':'#ffffff'):(dark?'#0d0f11':'#c9ced3');c.fillRect(sx,y,KW-2,RH);
    c.fillStyle=on?(dark?'#eef0f2':'#121417'):(dark?'#3a4047':'#9aa3ab');c.font=(on?'600 ':'')+fs+'px Barlow, sans-serif';c.fillText(on?`${nm(p)} ${DRUMS[p]}`:nm(p),sx+4,base(y))}
-  else{c.fillStyle=p===keyDown?'#F7B538':blk?(dark?'#0a0b0d':'#22262b'):(dark?'#d9dde1':'#fbfcfd');c.fillRect(sx,y,KW-2,RH);
+  else{c.fillStyle=p===keyDown?'#5296A5':blk?(dark?'#0a0b0d':'#22262b'):(dark?'#d9dde1':'#fbfcfd');c.fillRect(sx,y,KW-2,RH);
    if(!blk){c.fillStyle=dark?'#30353b':'#5b6570';c.font=(p%12===0?'600 ':'')+fs+'px Barlow, sans-serif';c.fillText(nm(p),sx+4,base(y))}
    else{c.fillStyle=dark?'#8b939b':'#c9cfd5';c.font=(fs-1)+'px Barlow, sans-serif';c.fillText((NN[p%12]+'/'+FL[p%12]).toLowerCase(),sx+4,base(y))}}
   c.fillStyle=dark?'#2a2f35':'#c8ced4';c.fillRect(sx,y+RH-1,KW-2,0.6);
