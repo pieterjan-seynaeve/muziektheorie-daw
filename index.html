@@ -103,7 +103,7 @@ details.card p{max-width:70ch;margin:8px 0 0}
 <select id="mobileNav" aria-label="Kies een les"></select>
 <section class="card brief"><h2 id="bTitle"></h2><div id="theory" class="theory"></div>
 <div class="row" id="introGo" hidden><button class="primary" id="goFirst">Start met les 1.1</button></div>
-<div class="step" id="exBox"><h3>Voorbeeld</h3><p id="exTxt"></p><div class="row"><button id="exPlay" class="primary">▶ Speel voorbeeld</button><button id="exShow">Toon voorbeeld in de piano roll</button></div></div>
+<div class="step" id="exBox"><h3>Voorbeeld</h3><p id="exTxt"></p><div class="row"><button id="exPlay" class="primary">▶ Bekijk en beluister het voorbeeld</button></div></div>
 <div class="step" id="taskBox"><h3>Oefening</h3><div class="task" id="bTask"></div><div class="hint" id="bHint"></div><div class="row" id="ansRow" hidden><input id="answer" autocomplete="off" style="min-height:40px;width:220px"><button id="ansBtn" class="primary">Controleer</button></div><div class="row"><button id="startEx">Start de oefening</button><button id="tipBtn">Toon tip</button></div></div></section>
 <section class="tools card" aria-label="Instellingen">
  <label>Tempo <input type="number" id="tempo" min="40" max="220" value="100" style="width:72px"></label>
@@ -601,7 +601,7 @@ function setMode(m){mode=m;['check','undo','clear','newTask'].forEach(id=>$(id).
 function showExample(playIt){
  stop();if(!les.ex)return;applySet({...les.set,...les.ex,ts:'4/4',grid:les.ex.grid||les.set.grid,drums:('drums' in les.ex)?les.ex.drums:les.set.drums});
  notes=les.ex.notes();hist=[];setMode('ex');
- fb('Je bekijkt het voorbeeld. Speel het af, kijk naar het akkoordpaneel en klik daarna op "Start de oefening".','');
+ fb('Het voorbeeld staat in de piano roll. Kijk naar het akkoordpaneel, speel het opnieuw af met "Afspelen" en klik daarna op "Start de oefening".','');
  draw();const ps=notes.map(n=>n.p);scrollTo((Math.min(...ps)+Math.max(...ps))/2);if(playIt)start();
 }
 function startTask(){
@@ -817,7 +817,7 @@ $('play').onclick=()=>play?stop():start();
 $('check').onclick=()=>{const r=les.check(notes,st,q);fb(r.msg,les.free?'':(r.ok?'ok':'no'));if(r.ok&&!les.free){done[les.id]=1;try{localStorage.setItem('prt-done',JSON.stringify(done))}catch(e){}nav()}};
 $('newTask').onclick=()=>{q=les.gen();notes=[];hist=[];$('answer').value='';scrollTo(q.r>=24?q.r:les.set.focus);$('bTask').textContent=typeof les.task==='function'?les.task(q):les.task;{const hn=typeof les.hint==='function'?les.hint(q):les.hint;$('bHint').textContent=hn?'Tip: '+hn:''};tip(false);fb('Nieuwe opdracht.','');draw()};
 $('exPlay').onclick=()=>{audio();showExample(true)};
-$('exShow').onclick=()=>showExample(false);
+
 $('startEx').onclick=()=>startTask();
 $('ansBtn').onclick=()=>{if(mode==='ex')startTask();$('check').click()};
 $('answer').addEventListener('keydown',e=>{if(e.key==='Enter')$('ansBtn').click()});
