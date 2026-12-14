@@ -208,7 +208,7 @@ const chordFromNotes=notes=>detect([...new Set(notes.map(n=>n.p))]);
 const C_G_AM_F=[[48,52,55,60],[43,55,59,62],[45,57,60,64],[41,53,57,60]];
 const backingChords=(chs,L,up)=>chs.flatMap((c,b)=>c.map(p=>({p:p+(up||0),s:b*L,l:L})));
 
-const MODS=['Piano roll','Intervallen','Toonladders','Akkoorden','Harmonie en progressies','Melodie en baslijn','Verder kijken'];
+const MODS=['Piano roll','Intervallen','Toonladders','Akkoorden','Harmonie en progressies','Melodie en baslijn','Modale harmonie'];
 const N=(p,s,l)=>({p,s,l});
 const CH=(ps,s,l)=>ps.map(p=>N(p,s,l));
 const SEQ=(ps,s0,l)=>ps.map((p,i)=>N(p,s0+i*l,l));
@@ -446,7 +446,7 @@ const L=[
   const same=b1.length===b2.length&&b1.every((x,i)=>x.p===b2[i].p);if(!same)return{ok:false,msg:'Maat 2 moet dezelfde noten hebben als maat 1, in dezelfde volgorde. Verander alleen het ritme.'};
   const rhythm=b1.some((x,i)=>!near(x.s-0,b2[i].s-Lb)||!near(x.l,b2[i].l));if(!rhythm)return{ok:false,msg:'Maat 2 is nu een exacte herhaling. Verander het ritme: andere lengtes of een andere plaats in de maat.'};
   const last=[...n].sort((a,b)=>b.s-a.s)[0];return last.p%12===9?{ok:true,msg:'Juist! Motief, ritmische variatie en een antwoord dat thuis eindigt op a.'}:{ok:false,msg:`Je laatste noot is ${nm2(last.p)}. Laat het antwoord eindigen op een a.`}}},
-{id:'7.0',m:6,t:'Inleiding',intro:true,next:'7.1',title:'Hoofdstuk 7: Verder kijken',set:{bars:1,ts:'4/4',grid:1,focus:60},task:'',hint:'',check:()=>({ok:true,msg:''}),
+{id:'7.0',m:6,t:'Inleiding',intro:true,next:'7.1',title:'Hoofdstuk 7: Modale harmonie',set:{bars:1,ts:'4/4',grid:1,focus:60},task:'',hint:'',check:()=>({ok:true,msg:''}),
  th:['Met majeur, mineur en de diatonische akkoorden kun je al heel veel muziek maken. Maar veel tracks klinken net interessant door kleuren die daarbuiten vallen.','In dit hoofdstuk kijk je verder, in drie stappen. Eerst <b>leen je akkoorden uit parallel mineur</b> in een majeursong, voor extra emotie of kracht. Daarna zie je dat dit idee verder gaat: <b>elke trap van de toonladder heeft zijn eigen modus</b>, met een eigen kleur. Tot slot leen je uit al die modi: <b>modal interchange</b>.','Omdat je nu de basis kent, herken je die kleuren in de piano roll meteen als bewuste afwijkingen van het patroon. Zo leer je ze gericht inzetten in je eigen producties.']},
 {id:'7.1',m:6,t:'Lenen uit parallel mineur',key:{t:0},
  th:['Uit <b>c mineur</b> kun je akkoorden lenen in een song in C majeur. Ze vallen buiten de toonladder en geven meteen kleur.',
