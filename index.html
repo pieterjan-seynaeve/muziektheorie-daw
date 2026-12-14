@@ -262,9 +262,10 @@ const L=[
   if(q.k==='zestienden'){const ok=has(H.filter(s=>s<4),Array.from({length:16},(_,i)=>i/4));if(!ok)return{ok:false,msg:`Zet 16 hi-hats op f#1 op elke zestiende van maat 1.`};if(!near(st.swingBase,0.25))return{ok:false,msg:'De noten staan goed. Kies nu bij "Swing op" 1/16.'};return st.swing>=20&&st.swing<=40?{ok:true,msg:`Juist! ${st.swing}% swing op zestienden: de typische hiphop-groove.`}:{ok:false,msg:`Je swing staat op ${st.swing}%. Zet hem tussen 20% en 40%.`}}
   if(q.k==='shuffle'){const K=n.filter(x=>x.p===36).map(x=>x.s),C=n.filter(x=>x.p===39).map(x=>x.s);if(!has(K.filter(s=>s<4),[0,2])||!has(C.filter(s=>s<4),[1,3]))return{ok:false,msg:'Kick op tel 1 en 3 (c1), clap op tel 2 en 4 (d#1) in maat 1.'};if(!has(H.filter(s=>s<4),Array.from({length:8},(_,i)=>i/2)))return{ok:false,msg:'Zet 8 hi-hats op f#1 op elke achtste van maat 1.'};if(!near(st.swingBase,0.5)||st.swing<95)return{ok:false,msg:'De noten staan goed. Kies "Swing op 1/8" en zet de swing op 100%.'};return{ok:true,msg:'Juist! Een shuffle: achtsten met volle triool-swing.'}}
   const want=Array.from({length:4},(_,i)=>[i,i+2/3]).flat();if(st.swing>0)return{ok:false,msg:'Zet de swing-schuif op 0%: hier swing je met de hand.'};return has(H.filter(s=>s<4),want)?{ok:true,msg:'Juist! Lang–kort met de hand: precies wat 100% swing op achtsten doet.'}:{ok:false,msg:'Per tel twee hi-hats: één op de tel en één op de derde triool (raster 1/8T). Acht in totaal.'}}},
+{id:'2.0',m:1,t:'Inleiding',intro:true,next:'2.1',title:'Hoofdstuk 2: Intervallen',set:{bars:1,ts:'4/4',grid:1,focus:60},task:'',hint:'',check:()=>({ok:true,msg:''}),
+ th:['Intervallen zijn de bouwstenen van alles wat volgt. Een <b>akkoord</b> is een stapel intervallen (C = grote terts + kleine terts), een <b>toonladder</b> is een patroon van intervallen, en een <b>melodie</b> is een reeks intervallen. Daarom klinkt een melodie herkenbaar in elke toonaard: de noten veranderen, de intervallen blijven.','Als producer gebruik je ze voortdurend: een melodie verdubbelen in tertsen of sexten, een powerchord bouwen met een kwint, een baslijn schrijven met grondnoot en kwint, of meteen zien waarom twee noten schuren (een kleine secunde). Wie intervallen herkent in de piano roll, werkt sneller en hoort beter wat er gebeurt.','In dit hoofdstuk leer je alle intervallen herkennen als afstanden in halve tonen, met hun naam en becijfering, en hoor je welke stabiel en welke spannend klinken.']},
 {id:'2.1',m:1,t:'Intervallen als afstanden',
- th:['<b>Waarom intervallen?</b> Intervallen zijn de bouwstenen van alles wat volgt. Een <b>akkoord</b> is een stapel intervallen (C = grote terts + kleine terts), een <b>toonladder</b> is een patroon van intervallen, en een <b>melodie</b> is een reeks intervallen. Daarom klinkt een melodie herkenbaar in elke toonaard: de noten veranderen, de intervallen blijven.','Als producer gebruik je ze voortdurend: een melodie verdubbelen in tertsen of sexten, een powerchord bouwen met een kwint, een baslijn schrijven met grondnoot en kwint, of meteen zien waarom twee noten schuren (een kleine secunde). Wie intervallen herkent in de piano roll, werkt sneller en hoort beter wat er gebeurt.',
- 'Een <b>interval</b> is de afstand tussen twee noten. Je meet die in halve tonen. Elk interval heeft een naam en een <b>becijfering</b>. Die becijfering zie je terug in akkoordsymbolen: de <b>b7</b> uit Cm7 is een kleine septiem, de <b>3</b> uit C een grote terts.',INT_TABLE,
+ th:['Een <b>interval</b> is de afstand tussen twee noten. Je meet die in halve tonen. Elk interval heeft een naam en een <b>becijfering</b>. Die becijfering zie je terug in akkoordsymbolen: de <b>b7</b> uit Cm7 is een kleine septiem, de <b>3</b> uit C een grote terts.',INT_TABLE,
  'Een interval heeft altijd dezelfde vorm: een grote terts is altijd 4 halve tonen, of je nu op c, f# of a begint.'],
  ex:{txt:'Alle intervallen vanaf c3, één per tel, telkens met c3 als onderste noot. Speel af en volg de tabel.',bars:3,notes:()=>Array.from({length:12},(_,i)=>[N(60,i,1),N(61+i,i,1)]).flat()},
  gen:()=>({r:ri(55,67),d:ri(1,12)}),task:q=>`Bouw een ${iv(q.d).toLowerCase()} boven ${nm2(q.r)}.`,hint:q=>`Tel ${q.d} halve tonen omhoog.`,set:{bars:1,ts:'4/4',grid:1,focus:62},
@@ -412,7 +413,7 @@ const L=[
  ex:{txt:'C – F – Fm – C: de a in het F-akkoord zakt naar ab. Een van de meest ontroerende wendingen in de pop.',bars:4,notes:()=>[...CH([60,64,67],0,4),...CH([60,65,69],4,4),...CH([60,65,68],8,4),...CH([60,64,67],12,4),...SEQ([36,41,41,36],0,4)]},
  task:'Speel I – bVI – bVII – I in C majeur, één akkoord per maat. Zet onder elk akkoord de grondnoot in de bas (tussen c1 en b1), op tel 1.',hint:'Kijk in de tabel welke akkoorden bVI en bVII zijn.',set:{bars:4,ts:'4/4',grid:1,focus:62},check:(n,st)=>progCheck(['C','Ab','Bb','C'],n,st)}
 ];
-const INTRO={id:'intro',m:-1,t:'Inleiding',intro:true,set:{bars:1,ts:'4/4',grid:1,focus:60},task:'',hint:'',check:()=>({ok:true,msg:''}),
+const INTRO={id:'intro',m:-1,t:'Inleiding',intro:true,next:'1.1',title:'Welkom: muziektheorie in een DAW',set:{bars:1,ts:'4/4',grid:1,focus:60},task:'',hint:'',check:()=>({ok:true,msg:''}),
  th:['Deze app leert je <b>muziektheorie zoals je ze ziet in je DAW</b>: in de piano roll. Geen notenbalk, geen partituur. Elke noot is een blokje op een toonhoogte, elke afstand tel je in halve tonen.',
  'Waarom zo? Als producer werk je elke dag in de piano roll. Leer je de theorie meteen in die weergave, dan:',
  '<ul><li><b>maak je sneller patronen</b>: akkoorden, toonladders en progressies worden vormen die je herkent en kunt verschuiven;</li><li><b>analyseer je sneller</b> wat er in een track of een MIDI-clip gebeurt;</li><li><b>spoor je sneller fouten op</b>: een noot die buiten het akkoord of de toonladder valt, zie en hoor je meteen.</li></ul>',
@@ -434,7 +435,7 @@ function nav(){
  let h=`<button data-id="intro" class="${les.id==='intro'?'on':''}"><span class="dot"></span>Inleiding</button>`,o=`<option value="intro" ${les.id==='intro'?'selected':''}>Inleiding</option>`;
  MODS.forEach((m,i)=>{h+=`<h3>${i+1} ${m}</h3>`;o+=`<optgroup label="${i+1} ${m}">`;L.filter(x=>x.m===i).forEach(x=>{h+=`<button data-id="${x.id}" class="${x===les?'on':''} ${done[x.id]?'done':''}"><span class="dot"></span>${x.id} ${x.t}</button>`;o+=`<option value="${x.id}" ${x===les?'selected':''}>${x.id} ${x.t}</option>`});o+='</optgroup>'});
   $('side').innerHTML=h;$('mobileNav').innerHTML=o;
- const n=L.filter(x=>done[x.id]).length;$('progress').textContent=`${n} van ${L.length} lessen voltooid`;
+ const LL=L.filter(x=>!x.intro),n=LL.filter(x=>done[x.id]).length;$('progress').textContent=`${n} van ${LL.length} lessen voltooid`;
 }
 function curKey(){return mode==='ex'&&les.ex&&les.ex.key?les.ex.key:les.key}
 function theoryHTML(){
@@ -466,7 +467,7 @@ function load(id){
  const hn=typeof les.hint==='function'?les.hint(q):les.hint;$('bHint').textContent=hn?'Tip: '+hn:'';tip(false);$('tipBtn').style.display=hn?'':'none';
  $('newTask').style.display=les.gen?'':'none';$('ansRow').hidden=!les.answer;$('answer').value='';$('answer').placeholder=les.answer||'';
  document.querySelector('main').classList.toggle('intro',!!les.intro);$('introGo').hidden=!les.intro;
- nav();if(les.intro){stop();setMode('task');$('bTitle').textContent='Welkom: muziektheorie in een DAW';$('lessonTitle').textContent='Inleiding';try{location.hash='les-intro'}catch(e){}return}
+ nav();if(les.intro){stop();setMode('task');$('bTitle').textContent=les.title;$('lessonTitle').textContent=les.title;$('goFirst').textContent='Start met les '+les.next;try{location.hash='les-'+les.id.replace('.','-')}catch(e){}return}
  if(les.ex)showExample(false);else startTask();
  try{location.hash='les-'+id.replace('.','-')}catch(e){}
 }
@@ -664,7 +665,7 @@ $('exShow').onclick=()=>showExample(false);
 $('startEx').onclick=()=>startTask();
 $('ansBtn').onclick=()=>{if(mode==='ex')startTask();$('check').click()};
 $('answer').addEventListener('keydown',e=>{if(e.key==='Enter')$('ansBtn').click()});
-$('goFirst').onclick=()=>load('1.1');
+$('goFirst').onclick=()=>load(les.next||'1.1');
 $('tipBtn').onclick=()=>tip($('bHint').hidden);
 $('undo').onclick=()=>{if(hist.length){notes=JSON.parse(hist.pop());draw()}};
 $('clear').onclick=()=>{if(notes.length){hist.push(JSON.stringify(notes));notes=[];draw()}};
