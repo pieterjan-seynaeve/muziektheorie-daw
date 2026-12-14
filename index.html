@@ -229,7 +229,7 @@ const L=[
  th:['Elke horizontale lijn in de piano roll is één toonhoogte. Van de ene naar de volgende ga je telkens <b>één halve toon</b> omhoog. Na twaalf halve tonen kom je opnieuw bij dezelfde nootnaam uit, maar een <b>octaaf</b> hoger.',
  'De witte toetsen heten <b>c, d, e, f, g, a en b</b>. De zwarte toetsen liggen ertussen en hebben twee namen: c# of db, d# of eb, f# of gb, g# of ab, a# of bb.',
  'Twee namen voor dezelfde toets noem je <b>enharmonisch</b>: c# en db klinken precies hetzelfde en staan op dezelfde lijn in de piano roll. Het verschil zit alleen in de naam. Het # (kruis) betekent een halve toon hoger, het b (mol) een halve toon lager. Ook witte toetsen kunnen zo een tweede naam krijgen: e# is f, en cb is b.','<table class="tt"><tr><th>Toets</th><th>Met kruis</th><th>Met mol</th></tr><tr><td>tussen c en d</td><td>c#</td><td>db</td></tr><tr><td>tussen d en e</td><td>d#</td><td>eb</td></tr><tr><td>tussen f en g</td><td>f#</td><td>gb</td></tr><tr><td>tussen g en a</td><td>g#</td><td>ab</td></tr><tr><td>tussen a en b</td><td>a#</td><td>bb</td></tr></table>',
- 'Afspraak: een <b>noot</b> schrijven we met een <b>kleine letter</b> (c, f#, bb), een <b>akkoord</b> met een <b>hoofdletter</b> (C, F#m, Bb7). Ableton zelf toont nootnamen wel met hoofdletters (C3).',
+ 'Afspraak: <b>nootnamen</b> noteren we met een <b>kleine letter</b> (c, f#, bb), <b>akkoordnamen</b> met een <b>hoofdletter</b> (C, F#m, Bb7). Ableton zelf toont nootnamen wel met hoofdletters (C3).',
  'Het cijfer achter de naam is het octaafnummer. In Ableton is <b>c3 de middelste c</b>. Elk octaaf begint bij c: na b2 komt c3.'],
  ex:{txt:'Alle c\'s van c1 tot c5, van laag naar hoog. Kijk hoe ze telkens twaalf halve tonen (een octaaf) uit elkaar liggen.',bars:2,notes:()=>SEQ([36,48,60,72,84],0,1)},
  task:'Plaats alle c\'s van c1 tot en met c5.',hint:'Vijf noten, telkens twaalf halve tonen uit elkaar.',set:{bars:1,ts:'4/4',grid:1,focus:60},
@@ -514,7 +514,7 @@ const INTRO={id:'intro',m:-1,t:'Inleiding',intro:true,next:'1.0',title:'Welkom: 
  'Waarom zo? Als producer werk je elke dag in de piano roll. Leer je de theorie meteen in die weergave, dan:',
  '<ul><li><b>maak je sneller patronen</b>: akkoorden, toonladders en progressies worden vormen die je herkent en kunt verschuiven;</li><li><b>analyseer je sneller</b> wat er in een track of een MIDI-clip gebeurt;</li><li><b>spoor je sneller fouten op</b>: een noot die buiten het akkoord of de toonladder valt, zie en hoor je meteen.</li></ul>',
  '<b>Zo werkt elke les:</b> eerst de <b>theorie</b>, dan een <b>voorbeeld</b> dat je kunt bekijken en beluisteren, en daarna een <b>oefening</b> in de piano roll die je meteen laat controleren. Een tip krijg je alleen als je erom vraagt. Rechts van de piano roll staat altijd het akkoordpaneel, en op het klavier links kun je elke noot beluisteren. Met "Exporteer MIDI" neem je je oefening mee naar je DAW.',
- '<b>Afspraken:</b> noten schrijven we met een kleine letter (c, f#, bb), akkoorden met een hoofdletter (C, Am, G7). Octaafnummers volgen Ableton: c3 is de middelste c.']};
+ '<b>Afspraken:</b> nootnamen noteren we met een kleine letter (c, f#, bb), akkoordnamen met een hoofdletter (C, Am, G7). Octaafnummers volgen Ableton: c3 is de middelste c.']};
 L.filter(x=>['6.1','6.2'].includes(x.id)).forEach(x=>x.exBacking=true);
 
 
