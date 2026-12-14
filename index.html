@@ -447,9 +447,19 @@ const L=[
 {id:'7.2',m:6,t:'Lenen uit parallel mineur',key:{t:0},
  th:['Uit <b>c mineur</b> kun je akkoorden lenen in een song in C majeur. Ze vallen buiten de toonladder en geven meteen kleur.',
  '<table class="tt"><tr><th>Geleend</th><th>In C majeur</th></tr><tr><td>iv</td><td>Fm</td></tr><tr><td>bVI</td><td>Ab</td></tr><tr><td>bVII</td><td>Bb</td></tr><tr><td>bIII</td><td>Eb</td></tr></table>',
- 'De "b" betekent dat de grondnoot een halve toon lager ligt dan in de majeurtoonladder.'],
+ 'De "b" betekent dat de grondnoot een halve toon lager ligt dan in de majeurtoonladder.','Akkoorden lenen uit een toonladder met dezelfde grondnoot heet <b>modal interchange</b>. Parallel mineur is de bekendste bron, maar je kunt ook lenen uit de andere modi. Dat doe je in de volgende les.'],
  ex:{txt:'C – F – Fm – C: de a in het F-akkoord zakt naar ab. Een van de meest ontroerende wendingen in de pop.',bars:4,notes:()=>[...CH([60,64,67],0,4),...CH([60,65,69],4,4),...CH([60,65,68],8,4),...CH([60,64,67],12,4),...SEQ([36,41,41,36],0,4)]},
- task:'Speel I – bVI – bVII – I in C majeur, één akkoord per maat. Zet onder elk akkoord de grondnoot in de bas (tussen c1 en b1), op tel 1.',hint:'Kijk in de tabel welke akkoorden bVI en bVII zijn.',set:{bars:4,ts:'4/4',grid:1,focus:62},check:(n,st)=>progCheck(['C','Ab','Bb','C'],n,st)}
+ task:'Speel I – bVI – bVII – I in C majeur, één akkoord per maat. Zet onder elk akkoord de grondnoot in de bas (tussen c1 en b1), op tel 1.',hint:'Kijk in de tabel welke akkoorden bVI en bVII zijn.',set:{bars:4,ts:'4/4',grid:1,focus:62},check:(n,st)=>progCheck(['C','Ab','Bb','C'],n,st)},
+{id:'7.3',m:6,t:'Modal interchange',key:{t:0},
+ th:['Bij <b>modal interchange</b> leen je akkoorden uit een modus met <b>dezelfde grondnoot</b>. In 7.2 leende je uit c mineur. Maar ook c dorisch, c frygisch, c lydisch en c mixolydisch hebben akkoorden die niet in C majeur zitten, en elk brengt een eigen kleur mee.',
+ '<table class="tt"><tr><th>Lenen uit</th><th>Kenmerkende noot</th><th>Geleend akkoord in C majeur</th></tr><tr><td>c mineur</td><td>b3, b6, b7</td><td>iv (Fm), bVI (Ab), bVII (Bb), bIII (Eb)</td></tr><tr><td>c mixolydisch</td><td>b7</td><td>bVII (Bb), v (Gm)</td></tr><tr><td>c dorisch</td><td>b3, b7</td><td>i (Cm), bIII (Eb), v (Gm)</td></tr><tr><td>c frygisch</td><td>b2</td><td>bII (Db)</td></tr><tr><td>c lydisch</td><td>#4</td><td>II (D)</td></tr></table>',
+ 'Werkwijze: zoek de noot die de modus kenmerkt, en bouw er een akkoord mee op een trap van de toonladder. In de piano roll zie je de geleende noot meteen: ze valt buiten de noten van C majeur. Gebruik zo een akkoord als kleur, en keer daarna terug naar de toonaard.'],
+ ex:{txt:'C – D – Fm – C: het D-akkoord (II) komt uit c lydisch (de f# klinkt helder en zwevend), het Fm-akkoord (iv) uit c mineur (de ab klinkt weemoedig).',bars:4,notes:()=>[...CH([60,64,67],0,4),...CH([62,66,69],4,4),...CH([60,65,68],8,4),...CH([60,64,67],12,4),...SEQ([36,38,41,36],0,4)]},
+ gen:()=>rnd([{p:['C','D','F','C'],r:'I – II – IV – I',m:'c lydisch'},{p:['C','Bb','F','C'],r:'I – bVII – IV – I',m:'c mixolydisch'},{p:['C','Db','Bb','C'],r:'I – bII – bVII – I',m:'c frygisch'},{p:['C','Eb','F','C'],r:'I – bIII – IV – I',m:'c dorisch of c mineur'}]),
+ task:q=>`Speel ${q.r} in C majeur, één akkoord per maat. Het geleende akkoord komt uit ${q.m}.`+BASSTXT,
+ hint:q=>'Gebruik de tabel: welke akkoorden horen bij '+q.r+'? De b betekent een halve toon lager dan in C majeur.',
+ set:{bars:4,ts:'4/4',grid:1,focus:58},
+ check:(n,st,q)=>progCheck(q.p,n,st)}
 ];
 const INTRO={id:'intro',m:-1,t:'Inleiding',intro:true,next:'1.0',title:'Welkom: muziektheorie in een DAW',set:{bars:1,ts:'4/4',grid:1,focus:60},task:'',hint:'',check:()=>({ok:true,msg:''}),
  th:['Deze app leert je <b>muziektheorie zoals je ze ziet in je DAW</b>: in de piano roll. Geen notenbalk, geen partituur. Elke noot is een blokje op een toonhoogte, elke afstand tel je in halve tonen.',
