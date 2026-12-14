@@ -59,6 +59,15 @@ main{display:grid;gap:12px}
 .trk i{position:absolute;top:2px;bottom:2px;background:var(--note);border-radius:3px}
 .step{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.step h3{font-size:14px;color:var(--note);font-family:Inter;font-weight:600;margin-bottom:4px}.step p{margin:0}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.sfig{max-width:640px;margin:14px 0 18px}.st{font-weight:600;font-size:14px;margin-bottom:28px}
+.sbar{position:relative;height:36px;margin:0 16px}
+.ss{position:absolute;top:15px;height:6px;background:var(--line);border-radius:3px}.ss i{position:absolute;left:50%;top:-22px;transform:translateX(-50%);font-style:normal;font-size:12px;color:var(--muted)}
+.ss.half{background:var(--note);height:8px;top:14px}.ss.half i{color:var(--note);font-weight:700}
+.sd{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px}
+.sd b{width:36px;height:36px;border-radius:50%;background:var(--panel);border:2px solid var(--ink);display:grid;place-items:center;font-size:15px}
+.sd span{font-size:13px;color:var(--muted);margin-top:2px}
+.slg{margin-top:34px;font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}.slg span{display:inline-block;width:22px;height:6px;border-radius:3px;background:var(--line)}.slg .k2{background:var(--note);margin-left:10px}
+@media(max-width:600px){.sd b{width:28px;height:28px;font-size:13px}.sbar{margin:0 12px}}
 button:disabled{opacity:.4;cursor:default}
 [hidden]{display:none!important}
 .zoom{display:flex;gap:6px;align-items:center;color:var(--muted)}.zoom button{min-height:36px;min-width:40px;padding:0 10px;font-size:18px;line-height:1}
@@ -277,19 +286,24 @@ const L=[
  ex:{txt:'Maat 1: reine kwint (stabiel). Maat 2: kleine secunde (spannend). Maat 3–4: tritonus b3–f4 die oplost naar c4–e4: elke noot zet één halve stap naar binnen.',bars:4,notes:()=>[...CH([60,67],0,4),...CH([60,61],4,4),...CH([59,65],8,4),...CH([60,64],12,4)]},
  task:'Plaats de tritonus f3–b3 in maat 1 en los op naar e3–c4 in maat 2.',hint:'f3 gaat een halve toon omlaag, b3 een halve toon omhoog.',set:{bars:2,ts:'4/4',grid:1,focus:58},
  check:(n,st)=>{const Lb=barLen(st);const a=[...new Set(n.filter(x=>x.s<Lb).map(x=>x.p))],b=[...new Set(n.filter(x=>x.s>=Lb).map(x=>x.p))];const ok1=setEq(a,[53,59]),ok2=setEq(b,[52,60]);return ok1&&ok2?{ok:true,msg:'Juist! Hier beweegt de tritonus naar buiten: f → e, b → c.'}:{ok:false,msg:(ok1?'':'Maat 1: alleen f3 en b3. ')+(ok2?'':'Maat 2: alleen e3 en c4.')}}},
+{id:'3.0',m:2,t:'Inleiding',intro:true,next:'3.1',title:'Hoofdstuk 3: Toonladders',set:{bars:1,ts:'4/4',grid:1,focus:60},task:'',hint:'',check:()=>({ok:true,msg:''}),
+ th:['Er zijn 12 verschillende tonen, maar de meeste muziek gebruikt er per stuk maar <b>7</b>. Zo\'n selectie heet een <b>toonladder</b>. Waarom niet gewoon alle 12 door elkaar?',
+ '<ul><li><b>Een thuis.</b> Een toonladder heeft één grondnoot, de tonica. Alle andere noten krijgen een rol tegenover die thuis: sommige voelen rustig, andere willen terug naar huis. Gebruik je alle 12 tonen even vaak, dan verdwijnt dat gevoel en hoort de luisteraar geen centrum meer.</li><li><b>Samenhang.</b> Noten uit dezelfde toonladder klinken alsof ze bij elkaar horen. Een melodie, een baslijn en akkoorden uit dezelfde toonladder passen vanzelf samen.</li><li><b>Spanning en ontspanning.</b> Door de plaats van de hele en halve tonen trekken sommige noten sterk naar andere. In C majeur wil de b omhoog naar de c, en de f omlaag naar de e. Muziek leeft van die trek.</li><li><b>Sfeer.</b> De keuze van de toonladder bepaalt de kleur: majeur klinkt helder, mineur donkerder, en modi geven nog andere kleuren.</li></ul>',
+ 'Dat betekent niet dat noten buiten de toonladder verboden zijn. Juist omdat er een toonladder is, valt een noot erbuiten op, en dat kun je bewust gebruiken als kleur.',
+ 'Als producer helpt een toonladder je om sneller te schrijven: je weet welke 7 noten veilig zijn, de toonladderhulp in Ableton markeert ze voor je, en een noot die vals klinkt, vind je meteen terug.']},
 {id:'3.1',m:2,t:'De majeurtoonladder',key:{t:7},
- th:['Een toonladder kiest 7 van de 12 tonen. <b>Majeur</b> volgt altijd hetzelfde patroon van hele en halve tonen:','<table class="tt"><tr><th>Stap</th><th>1→2</th><th>2→3</th><th>3→4</th><th>4→5</th><th>5→6</th><th>6→7</th><th>7→8</th></tr><tr><td>Halve tonen</td><td>2</td><td>2</td><td>1</td><td>2</td><td>2</td><td>2</td><td>1</td></tr></table>',
+ th:['Een toonladder kiest 7 van de 12 tonen. Tussen de meeste trappen ligt een hele toon, maar op twee plaatsen ligt maar een halve toon. Waar die halve tonen liggen, bepaalt of het majeur of mineur is. In <b>majeur</b> liggen ze tussen <b>trap 3 en 4</b> en tussen <b>trap 7 en 8</b>:','{{SCALE:MAJ}}',
  'Welke enharmonische naam kies je? In een toonladder komt <b>elke letter precies één keer</b> voor. Daarom heet de zwarte toets in G majeur f# en niet gb: g a b c d e f# g gebruikt elke letter één keer. In F majeur heet dezelfde soort toets bb en niet a#, anders kwam de a twee keer voor. De app volgt die regel, en kiest bij akkoorden de naam met de minste voortekens (Db in plaats van C#).',
- 'Vanaf c levert dat alleen witte toetsen. Begin je op een andere noot, dan heb je zwarte toetsen nodig om het patroon te laten kloppen. Elke noot van de toonladder krijgt een <b>trap</b>, genoteerd met een <b>Romeins cijfer</b> van I tot VII. De eerste trap is de grondnoot of tonica: de thuisnoot.','<table class="tt"><tr><th>Trap</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><td>Romeins cijfer</td><td>I</td><td>II</td><td>III</td><td>IV</td><td>V</td><td>VI</td><td>VII</td></tr><tr><td>In C majeur</td><td>c</td><td>d</td><td>e</td><td>f</td><td>g</td><td>a</td><td>b</td></tr></table>',' Toonaarden in majeur schrijven we met een hoofdletter (C majeur), in mineur met een kleine letter (a mineur).'],
- ex:{txt:'C majeur van c3 tot c4: c d e f g a b c. Tel de stappen: 2-2-1-2-2-2-1.',bars:2,notes:()=>SEQ([60,62,64,65,67,69,71,72],0,1)},
- task:'Bouw G majeur van g2 tot g3.',hint:'Volg het patroon 2-2-1-2-2-2-1 vanaf g2. Je hebt één zwarte toets nodig.',set:{bars:2,ts:'4/4',grid:0.5,focus:61},
+ 'Vanaf c levert dat alleen witte toetsen. Begin je op een andere noot, dan heb je zwarte toetsen nodig om het patroon te laten kloppen. Elke noot van de toonladder krijgt een nummer: de <b>trap</b>, van 1 tot 7. De eerste trap is de grondnoot of tonica: de thuisnoot.','<table class="tt"><tr><th>Trap</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><td>In C majeur</td><td>c</td><td>d</td><td>e</td><td>f</td><td>g</td><td>a</td><td>b</td></tr></table>',' Toonaarden in majeur schrijven we met een hoofdletter (C majeur), in mineur met een kleine letter (a mineur).'],
+ ex:{txt:'C majeur van c3 tot c4: c d e f g a b c. Kijk waar de halve tonen liggen: tussen e en f (trap 3–4) en tussen b en c (trap 7–8).',bars:2,notes:()=>SEQ([60,62,64,65,67,69,71,72],0,1)},
+ task:'Bouw G majeur van g2 tot g3.',hint:'Hele tonen, behalve tussen trap 3–4 en trap 7–8. Je hebt één zwarte toets nodig.',set:{bars:2,ts:'4/4',grid:0.5,focus:61},
  check:n=>{const want=[55,57,59,60,62,64,66,67];const ps=[...new Set(n.map(x=>x.p))];const wrong=ps.filter(p=>!want.includes(p)).map(nm2),miss=want.filter(w=>!ps.includes(w)).map(nm);return !wrong.length&&!miss.length?{ok:true,msg:'Juist! G majeur heeft één kruis: f#.'}:{ok:false,msg:(wrong.length?'Niet in G majeur: '+wrong.join(', ')+'. ':'')+(miss.length?'Je mist: '+miss.join(', ')+'.':'')}}},
 {id:'3.2',m:2,t:'De mineurtoonladder',key:{t:9,minor:true},
- th:['<b>Natuurlijk mineur</b> volgt het patroon 2-1-2-2-1-2-2. Tegenover majeur liggen drie noten een halve toon lager: de <b>terts, sext en septiem</b> (b3, b6, b7).',
+ th:['In <b>natuurlijk mineur</b> liggen de halve tonen op andere plaatsen: tussen <b>trap 2 en 3</b> en tussen <b>trap 5 en 6</b>.','{{SCALE:MIN}}','{{SCALE:MAJ}}','Tegenover majeur liggen drie noten een halve toon lager: de <b>terts, sext en septiem</b> (b3, b6, b7).',
  '<table class="tt"><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr><tr><td>C majeur</td><td>c</td><td>d</td><td>e</td><td>f</td><td>g</td><td>a</td><td>b</td></tr><tr><td>c mineur</td><td>c</td><td>d</td><td>eb</td><td>f</td><td>g</td><td>ab</td><td>bb</td></tr></table>',
  'Elke majeurtoonaard heeft een <b>parallelle mineur</b> met dezelfde noten: C majeur en a mineur, G majeur en e mineur. De grondnoot van de mineur ligt 3 halve tonen lager.'],
  ex:{txt:'Maat 1–2: C majeur. Maat 3–4: c mineur. Drie noten zakken een halve toon: e→eb, a→ab, b→bb.',bars:4,notes:()=>[...SEQ([60,62,64,65,67,69,71,72],0,1),...SEQ([60,62,63,65,67,68,70,72],8,1)]},
- task:'Bouw a mineur van a2 tot a3.',hint:'Patroon 2-1-2-2-1-2-2 vanaf a2.',set:{bars:2,ts:'4/4',grid:0.5,focus:63},
+ task:'Bouw a mineur van a2 tot a3.',hint:'Hele tonen, behalve tussen trap 2–3 en trap 5–6.',set:{bars:2,ts:'4/4',grid:0.5,focus:63},
  check:n=>{const want=[57,59,60,62,64,65,67,69];const ps=[...new Set(n.map(x=>x.p))];const wrong=ps.filter(p=>!want.includes(p)).map(nm2),miss=want.filter(w=>!ps.includes(w)).map(nm);return !wrong.length&&!miss.length?{ok:true,msg:'Juist! a mineur: dezelfde noten als C majeur, met a als thuis.'}:{ok:false,msg:(wrong.length?'Niet in a mineur: '+wrong.join(', ')+'. ':'')+(miss.length?'Je mist: '+miss.join(', ')+'.':'')}}},
 {id:'3.3',m:2,t:'Toonladderhulp in de DAW',key:{t:2,minor:true},scale:{t:2,iv:MIN},
  th:['In Ableton kun je een clip een toonladder geven: de piano roll markeert dan de noten die erbij horen. Hier zijn de noten van d mineur gekleurd.',
@@ -327,7 +341,7 @@ const L=[
 {id:'4.5',m:3,t:'Diatonische drieklanken',key:{t:0},
  th:['Bouw je op elke noot van de majeurtoonladder een drieklank met <b>alleen noten uit die toonladder</b>, dan krijg je de <b>diatonische drieklanken</b>. Je stapelt telkens om de andere noot: trap 1, 3 en 5 vanaf die noot.',
  '<table class="tt"><tr><th>Trap</th><th>I</th><th>ii</th><th>iii</th><th>IV</th><th>V</th><th>vi</th><th>vii°</th></tr><tr><td>Akkoord in C majeur</td><td>C</td><td>Dm</td><td>Em</td><td>F</td><td>G</td><td>Am</td><td>Bdim</td></tr><tr><td>Noten</td><td>c e g</td><td>d f a</td><td>e g b</td><td>f a c</td><td>g b d</td><td>a c e</td><td>b d f</td></tr><tr><td>Soort</td><td>majeur</td><td>mineur</td><td>mineur</td><td>majeur</td><td>majeur</td><td>mineur</td><td>verminderd</td></tr></table>',
- 'Het patroon is in elke majeurtoonaard hetzelfde: <b>majeur – mineur – mineur – majeur – majeur – mineur – verminderd</b>. Ken je dat patroon, dan vind je de akkoorden van elke toonaard.'],
+ 'Om die akkoorden te benoemen los van de toonaard, gebruiken we <b>Romeinse cijfers</b>: het cijfer zegt op welke trap het akkoord staat (I = trap 1, II = trap 2, …). Een <b>hoofdletter</b> betekent een majeurakkoord (I, IV, V), een <b>kleine letter</b> een mineurakkoord (ii, iii, vi), en een ° een verminderd akkoord (vii°). Zo is I – IV – V in C majeur C – F – G, en in G majeur G – C – D.','Het patroon is in elke majeurtoonaard hetzelfde: <b>majeur – mineur – mineur – majeur – majeur – mineur – verminderd</b>. Ken je dat patroon, dan vind je de akkoorden van elke toonaard.'],
  ex:{txt:'De zeven diatonische drieklanken van C majeur, telkens één maat, en terug naar C: C – Dm – Em – F – G – Am – Bdim – C. Elk akkoord heeft zijn grondnoot in de bas.',bars:8,notes:()=>diaNotes(0,[0,1,2,3,4,5,6,0],false,4)},
  gen:()=>({k:rnd([7,5,2])}),
  task:q=>`Bouw de diatonische drieklanken van ${KEYN[q.k]} majeur: trap I tot vii° en terug naar I, één akkoord per maat (8 maten).`+BASSTXT,
@@ -438,10 +452,17 @@ function nav(){
  const LL=L.filter(x=>!x.intro),n=LL.filter(x=>done[x.id]).length;$('progress').textContent=`${n} van ${LL.length} lessen voltooid`;
 }
 function curKey(){return mode==='ex'&&les.ex&&les.ex.key?les.ex.key:les.key}
+function scaleFig(kind){
+ const S=kind==='MIN'?{iv:[0,2,3,5,7,8,10,12],nm:['c','d','eb','f','g','ab','bb','c'],t:'c mineur'}:{iv:[0,2,4,5,7,9,11,12],nm:['c','d','e','f','g','a','b','c'],t:'C majeur'};
+ let segs='',dots='';
+ for(let i=0;i<8;i++){const x=S.iv[i]/12*100;dots+=`<div class="sd" style="left:${x}%"><b>${i+1}</b><span>${S.nm[i]}</span></div>`;
+  if(i<7){const half=S.iv[i+1]-S.iv[i]===1,x2=S.iv[i+1]/12*100;segs+=`<div class="ss${half?' half':''}" style="left:${x}%;width:${x2-x}%"><i>${half?'½':'1'}</i></div>`}}
+ return `<div class="sfig"><div class="st">${S.t}</div><div class="sbar">${segs}${dots}</div><div class="slg"><span class="k1"></span> hele toon <span class="k2"></span> halve toon</div></div>`;
+}
 function theoryHTML(){
  const lens=[['Hele noot',4],['Halve noot',2],['Kwartnoot',1],['Achtste',0.5],['Zestiende',0.25]].map(([n,l])=>`<span>${n}</span><div class="trk">${Array.from({length:4/l},(_,i)=>`<i style="left:calc(${i*l*25}% + 2px);width:calc(${l*25}% - 4px)"></i>`).join('')}</div>`).join('');
  const it='<table class="tt"><tr><th>Halve tonen</th><th>Interval</th><th>Becijfering</th><th>Vanaf c3</th></tr>'+INT.map((x,i)=>`<tr><td>${i}</td><td>${x}</td><td>${FIG[i]}</td><td>${nm2(60+i)}</td></tr>`).join('')+'</table>';
- return les.th.map(x=>x===LEN_FIG?`<div class="lens">${lens}</div>`:x===INT_TABLE?it:/^<(table|ul|p|div)/.test(x)?x:`<p>${x}</p>`).join('');
+ return les.th.map(x=>x===LEN_FIG?`<div class="lens">${lens}</div>`:x.startsWith('{{SCALE:')?scaleFig(x.slice(8,11)):x===INT_TABLE?it:/^<(table|ul|p|div)/.test(x)?x:`<p>${x}</p>`).join('');
 }
 function applySet(o){const [a,b]=(o.ts||'4/4').split('/').map(Number);st={...st,bars:o.bars,num:a,den:b,grid:o.grid||les.set.grid,drums:!!o.drums,swing:0};syncTools()}
 function scrollTo(p){requestAnimationFrame(()=>{wrap.scrollTop=Math.max(0,(HIGH-p)*RH-wrap.clientHeight/2)})}
